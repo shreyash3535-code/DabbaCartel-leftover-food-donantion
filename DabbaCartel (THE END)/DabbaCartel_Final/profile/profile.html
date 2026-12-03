@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Profile - DabbaCartel</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="profile.css">
+
+    <link rel="stylesheet" href="../shared-layout.css">
+    <link rel="stylesheet" href="../pinterest-theme.css">
+</head>
+
+
+<body>
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+    <div class="logo-section">
+        <div class="logo-icon">
+            <img src="../dabba-cartel-brand-logo.png" alt="DabbaCartel Logo">
+        </div>
+        <div>
+            <h2>DabbaCartel</h2>
+            <p>No food waste, Just Goodness</p>
+        </div>
+    </div>
+    <nav class="sidebar-menu">
+        <a href="../Dashboard/dashboard.html" class="menu-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="../listfood/listfood.html" class="menu-item">
+            <i class="fa-solid fa-circle-plus"></i>
+            <span>List food</span>
+        </a>
+        <a href="../foodlistings/food-listings.html" class="menu-item">
+            <i class="fa-solid fa-bowl-food"></i>
+            <span>Food Listings</span>
+        </a>
+        <a href="../mylisting/my-listings.html" class="menu-item">
+            <i class="fa-solid fa-cube"></i>
+            <span>My Listings</span>
+        </a>
+        <a href="../mybooking/mybookings.html" class="menu-item">
+            <i class="fa-solid fa-box-open"></i>
+            <span>My Bookings</span>
+        </a>
+        <a href="../messages/messages.html" class="menu-item">
+            <i class="fa-regular fa-comment"></i>
+            <span>Messages</span>
+        </a>
+        <a href="../profile/profile.html" class="menu-item active">
+            <i class="fa-regular fa-user"></i>
+            <span>Profile</span>
+        </a>
+        <a href="#logout" class="menu-item logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+    </nav>
+</aside>
+
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="main-content">
+
+
+    <!-- TOP BAR -->
+
+    <header class="topbar">
+    <div class="welcome-section">
+        <button class="menu-button" type="button" aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div>
+            <h1>Profile</h1>
+            <p>View and manage your personal information</p>
+        </div>
+    </div>
+    <div class="topbar-right">
+        <div class="notification">
+            <i class="fa-regular fa-bell"></i>
+        </div>
+        <div class="profile-image">
+            <i class="fa-solid fa-user"></i>
+        </div>
+    </div>
+</header>
+
+
+
+    <!-- ================= PROFILE CARD ================= -->
+
+    <!-- ================= PROFILE CARD ================= -->
+
+    <section class="profile-card">
+
+
+        <!-- PROFILE HEADER -->
+
+        <div class="profile-header">
+
+            <div style="display:flex;align-items:center;gap:28px;">
+                <!-- Profile Avatar Block -->
+                <div class="profile-avatar-wrapper">
+                    <div class="profile-avatar" id="profileAvatarContainer" title="Click to change photo" role="button" tabindex="0" aria-label="Change profile picture" onclick="window.triggerProfilePhotoUpload && window.triggerProfilePhotoUpload(event)">
+                        <div id="avatarInnerContent">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                    </div>
+                    <div class="avatar-camera-badge" title="Click to change photo" onclick="window.triggerProfilePhotoUpload && window.triggerProfilePhotoUpload(event)">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                </div>
+
+                <!-- Hidden file input placed outside container to prevent event propagation conflicts -->
+                <input type="file" id="profileAvatarFileInput" accept="image/*" style="display:none;">
+
+                <!-- Profile Identity Block -->
+                <div class="profile-title">
+                    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                        <h2 id="profile-card-name">Member Name</h2>
+                        <span class="verified-member" id="profile-card-role">
+                            <i class="fa-solid fa-circle-check"></i> <span id="profile-card-role-text">Verified Member</span>
+                        </span>
+                    </div>
+                    <p id="profile-card-member-since">Member since 2026</p>
+                    <p class="profile-location-sub" id="profile-card-location"><i class="fa-solid fa-location-dot"></i> Panvel, Maharashtra</p>
+                </div>
+            </div>
+
+            <button type="button" class="edit-profile-header-btn" id="openEditModalBtn" style="background:#287849;color:#fff;border:none;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 2px 6px rgba(40,120,73,0.2);">
+                <i class="fa-solid fa-pen-to-square"></i> Edit Profile
+            </button>
+
+        </div>
+
+
+
+        <!-- ================= PROFILE INFORMATION ================= -->
+
+        <div class="profile-information">
+
+            <!-- FULL NAME -->
+            <div class="profile-row">
+
+                <div class="profile-label">
+                    Full Name
+                </div>
+
+                <div class="profile-value" id="val-name">
+                    Full Name
+                </div>
+
+                <button class="edit-btn"
+                        data-field="Full Name">
+                    Edit
+                </button>
+
+            </div>
+
+
+
+            <!-- EMAIL -->
+
+            <div class="profile-row">
+
+                <div class="profile-label">
+                    Email
+                </div>
+
+                <div class="profile-value email" id="val-email">
+                    Your login email
+                </div>
+
+                <button class="edit-btn"
+                        data-field="Email">
+                    Edit
+                </button>
+
+            </div>
+
+
+
+            <!-- PHONE -->
+
+            <div class="profile-row">
+
+                <div class="profile-label">
+                    Phone
+                </div>
+
+                <div class="profile-value" id="val-phone">
+                    Your registered contact number
+                </div>
+
+                <button class="edit-btn"
+                        data-field="Phone">
+                    Edit
+                </button>
+
+            </div>
+
+
+
+            <!-- LOCATION -->
+
+            <div class="profile-row">
+
+                <div class="profile-label">
+                    Location
+                </div>
+
+                <div class="profile-value" id="val-location">
+                    Panvel, Maharashtra
+                </div>
+
+                <button class="edit-btn"
+                        data-field="Location">
+                    Edit
+                </button>
+
+            </div>
+
+
+
+            <!-- WHO AM I -->
+
+            <div class="profile-row">
+
+                <div class="profile-label">
+                    Who am I
+                </div>
+
+                <div class="profile-value" id="val-role">
+                    Donor
+                </div>
+
+                <button class="edit-btn"
+                        data-field="Who am I">
+                    Edit
+                </button>
+
+            </div>
+
+
+
+            <!-- ABOUT ME -->
+
+            <div class="profile-row about-row" style="align-items:flex-start;padding:16px 0;">
+
+                <div class="profile-label" style="padding-top:6px;">
+                    About Me
+                </div>
+
+                <div class="profile-value" style="display:flex;flex-direction:column;gap:8px;">
+                    <textarea id="profile-about" class="profile-input about-input" rows="3" readonly aria-label="About Me" style="width:100%;padding:10px 12px;border:1px solid #d5dce0;border-radius:10px;font-family:inherit;font-size:14px;resize:vertical;background:#fafaf6;line-height:1.5;transition:border-color 0.2s, background 0.2s;">Food lover and believer in sharing is caring</textarea>
+                    <div id="about-inline-actions" style="display:none;gap:10px;">
+                        <button type="button" id="save-about-inline-btn" style="background:#287849;color:#fff;border:none;padding:6px 14px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;"><i class="fa-solid fa-check"></i> Save</button>
+                        <button type="button" id="cancel-about-inline-btn" style="background:#e5e7eb;color:#374151;border:none;padding:6px 14px;border-radius:6px;font-size:13px;cursor:pointer;"><i class="fa-solid fa-xmark"></i> Cancel</button>
+                    </div>
+                </div>
+
+                <button class="edit-btn"
+                        data-field="About Me"
+                        id="edit-about-toggle-btn">
+                    Edit
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+    <!-- ================= EDIT PROFILE MODAL ================= -->
+    <div id="editProfileModal" class="modal-overlay" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:2000;align-items:center;justify-content:center;padding:20px;">
+        <div class="modal-card" style="background:#fff;border-radius:20px;max-width:540px;width:100%;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,0.2);max-height:90vh;overflow-y:auto;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;border-bottom:1px solid #eee;padding-bottom:14px;">
+                <h2 style="font-size:20px;color:#222;margin:0;"><i class="fa-solid fa-user-pen" style="color:#287849;margin-right:8px;"></i> Edit Profile</h2>
+                <button type="button" id="closeModalBtn" style="background:transparent;border:none;font-size:24px;cursor:pointer;color:#888;line-height:1;">&times;</button>
+            </div>
+            <form id="editProfileForm">
+                <div style="margin-bottom:14px;">
+                    <label style="display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:#444;">Full Name</label>
+                    <input type="text" id="modal-name" name="name" required style="width:100%;padding:10px 14px;border:1px solid #d5dce0;border-radius:10px;font-size:14px;">
+                </div>
+                <div style="margin-bottom:14px;">
+                    <label style="display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:#444;">Email</label>
+                    <input type="email" id="modal-email" name="email" required style="width:100%;padding:10px 14px;border:1px solid #d5dce0;border-radius:10px;font-size:14px;">
+                </div>
+                <div style="margin-bottom:14px;">
+                    <label style="display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:#444;">Phone Number</label>
+                    <input type="text" id="modal-phone" name="phone" required style="width:100%;padding:10px 14px;border:1px solid #d5dce0;border-radius:10px;font-size:14px;">
+                </div>
+                <div style="margin-bottom:14px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                        <label style="font-size:13px;font-weight:600;color:#444;margin-bottom:0;">Location</label>
+                        <button type="button" id="modalFetchLocBtn" style="background:#eaf5ee;color:#1f6140;border:1px solid #c7e5d2;border-radius:6px;padding:3px 8px;font-size:11.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px;">
+                            <i class="fa-solid fa-location-crosshairs"></i> Detect Location
+                        </button>
+                    </div>
+                    <input type="text" id="modal-location" name="location" style="width:100%;padding:10px 14px;border:1px solid #d5dce0;border-radius:10px;font-size:14px;">
+                </div>
+                <div style="margin-bottom:14px;">
+                    <label style="display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:#444;">Role / Who am I</label>
+                    <select id="modal-role" name="role" style="width:100%;padding:10px 14px;border:1px solid #d5dce0;border-radius:10px;font-size:14px;">
+                        <option value="Donor">Donor (Food Donor)</option>
+                        <option value="Volunteer">Volunteer (Food Rescue & Delivery)</option>
+                        <option value="NGO">NGO (Community Distribution)</option>
+                    </select>
+                </div>
+                <div style="margin-bottom:20px;">
+                    <label style="display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:#444;">About Me</label>
+                    <textarea id="modal-about" name="about" rows="3" style="width:100%;padding:10px 14px;border:1px solid #d5dce0;border-radius:10px;font-size:14px;font-family:inherit;resize:vertical;"></textarea>
+                </div>
+                <div style="display:flex;justify-content:flex-end;gap:12px;">
+                    <button type="button" id="cancelModalBtn" style="background:#e5e7eb;color:#374151;border:none;padding:10px 20px;border-radius:10px;font-size:14px;cursor:pointer;">Cancel</button>
+                    <button type="submit" style="background:#287849;color:#fff;border:none;padding:10px 24px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;"><i class="fa-solid fa-check"></i> Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+</main>
+
+
+<!-- JavaScript -->
+
+<script src="../store.js"></script>
+<script src="profile.js"></script>
+<script src="../shared-layout.js"></script>
+</body>
+
+</html>

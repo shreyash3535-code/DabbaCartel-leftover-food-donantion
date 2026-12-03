@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Messages - DabbaCartel</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+        <link rel="stylesheet"
+            href="messages.css">
+
+    <link rel="stylesheet" href="../shared-layout.css">
+    <link rel="stylesheet" href="../pinterest-theme.css">
+</head>
+
+
+<body>
+
+
+<aside class="sidebar">
+    <div class="logo-section">
+        <div class="logo-icon">
+            <img src="../dabba-cartel-brand-logo.png" alt="DabbaCartel Logo">
+        </div>
+        <div>
+            <h2>DabbaCartel</h2>
+            <p>No food waste, Just Goodness</p>
+        </div>
+    </div>
+    <nav class="sidebar-menu">
+        <a href="../Dashboard/dashboard.html" class="menu-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="../listfood/listfood.html" class="menu-item">
+            <i class="fa-solid fa-circle-plus"></i>
+            <span>List food</span>
+        </a>
+        <a href="../foodlistings/food-listings.html" class="menu-item">
+            <i class="fa-solid fa-bowl-food"></i>
+            <span>Food Listings</span>
+        </a>
+        <a href="../mylisting/my-listings.html" class="menu-item">
+            <i class="fa-solid fa-cube"></i>
+            <span>My Listings</span>
+        </a>
+        <a href="../mybooking/mybookings.html" class="menu-item">
+            <i class="fa-solid fa-box-open"></i>
+            <span>My Bookings</span>
+        </a>
+        <a href="../messages/messages.html" class="menu-item active">
+            <i class="fa-regular fa-comment"></i>
+            <span>Messages</span>
+        </a>
+        <a href="../profile/profile.html" class="menu-item">
+            <i class="fa-regular fa-user"></i>
+            <span>Profile</span>
+        </a>
+        <a href="#logout" class="menu-item logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+    </nav>
+</aside>
+
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="main-content">
+
+
+    <!-- TOP BAR -->
+
+    <header class="topbar">
+    <div class="welcome-section">
+        <button class="menu-button" type="button" aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div>
+            <h1>Messages</h1>
+            <p>Connect with donors, NGOs and Volunteers.</p>
+        </div>
+    </div>
+    <div class="topbar-right">
+        <div class="notification">
+            <i class="fa-regular fa-bell"></i>
+        </div>
+        <div class="profile-image">
+            <i class="fa-solid fa-user"></i>
+        </div>
+    </div>
+</header>
+
+
+
+    <!-- ================= SEARCH ================= -->
+
+    <div class="search-container">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+            type="text"
+            id="searchMessages"
+            placeholder="Search messages....">
+
+    </div>
+
+
+
+    <!-- ================= FILTERS ================= -->
+
+    <div class="message-filters">
+
+
+        <button class="filter-btn active"
+                data-filter="all">
+
+            All
+
+        </button>
+
+
+        <button class="filter-btn"
+                data-filter="unread">
+
+            Unread
+
+        </button>
+
+
+        <button class="filter-btn"
+                data-filter="donor">
+
+            Donors
+
+        </button>
+
+
+        <button class="filter-btn"
+                data-filter="ngo">
+
+            NGOs
+
+        </button>
+
+
+        <button class="filter-btn"
+                data-filter="volunteer">
+            Volunteers
+        </button>
+
+    </div>
+
+    <div class="chat-layout">
+        <section class="messages-area" id="conversationList" aria-label="Conversations"></section>
+        <section class="thread-panel">
+            <h2 id="threadTitle">Select a person</h2>
+            <div id="threadMessages" class="thread-messages"></div>
+
+            <!-- ================= MESSAGE INPUT ================= -->
+            <div class="message-input-container">
+                <input
+                    type="text"
+                    id="messageInput"
+                    placeholder="Type a message...">
+                <button class="attachment-btn" type="button" aria-label="Attach file">
+                    <i class="fa-solid fa-file-circle-plus"></i>
+                </button>
+                <button
+                    class="send-btn"
+                    id="sendMessage"
+                    type="button"
+                    aria-label="Send message">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </section>
+    </div>
+
+
+</main>
+
+
+
+<script src="../store.js"></script>
+<script src="messages.js"></script>
+<script src="../shared-layout.js"></script>
+</body>
+
+</html>

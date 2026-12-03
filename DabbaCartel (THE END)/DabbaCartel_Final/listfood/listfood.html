@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List Food - DabbaCartel</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Shared Layout & Themes -->
+    <link rel="stylesheet" href="../shared-layout.css">
+    <link rel="stylesheet" href="../pinterest-theme.css">
+
+    <style>
+        .list-food-page {
+            max-width: 860px;
+            margin: 0 auto;
+            padding-bottom: 40px;
+        }
+
+        .food-form-card {
+            background: #ffffff;
+            border: 1px solid #e3e8e2;
+            border-radius: 20px;
+            padding: 36px 38px;
+            box-shadow: 0 4px 20px rgba(17, 26, 21, 0.03);
+        }
+
+        .form-section-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 28px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #edf2ed;
+        }
+
+        .form-header-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: #eaf5ee;
+            color: #1f6140;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .form-section-header h2 {
+            font-size: 20px;
+            font-weight: 800;
+            margin: 0 0 4px;
+            color: #111a15;
+            letter-spacing: -0.02em;
+        }
+
+        .form-section-header p {
+            margin: 0;
+            font-size: 13.5px;
+            color: #5e6f65;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 13.5px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #1f2e24;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .form-group label i {
+            color: #1f6140;
+            font-size: 13px;
+        }
+
+        .form-group label .required {
+            color: #dc2626;
+            margin-left: 2px;
+        }
+
+        .form-group label .optional {
+            color: #83978b;
+            font-weight: 500;
+            font-size: 12px;
+            margin-left: 4px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #d4ded6;
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+            background: #ffffff;
+            color: #111a15;
+            box-sizing: border-box;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #92a498;
+            font-size: 13.5px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #1f6140;
+            box-shadow: 0 0 0 3.5px rgba(31, 97, 64, 0.12);
+        }
+
+        .form-group textarea {
+            min-height: 110px;
+            resize: vertical;
+            line-height: 1.55;
+        }
+
+        .address-label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .address-label-row label {
+            margin-bottom: 0;
+        }
+
+        .detect-location-btn {
+            background: #eaf5ee;
+            color: #1f6140;
+            border: 1px solid #c7e5d2;
+            border-radius: 8px;
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.18s ease;
+            font-family: inherit;
+        }
+
+        .detect-location-btn:hover {
+            background: #1f6140;
+            color: #ffffff;
+            border-color: #1f6140;
+        }
+
+        .detect-location-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .location-status-pill {
+            font-size: 12px;
+            margin-top: 8px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            align-self: flex-start;
+        }
+
+        .location-status-pill.success {
+            background: #eaf6ec;
+            color: #287849;
+            border: 1px solid #b7e4c7;
+        }
+
+        .location-status-pill.loading {
+            background: #f0f4f8;
+            color: #4a5568;
+            border: 1px solid #cbd5e1;
+        }
+
+        .location-status-pill.error {
+            background: #fdf2f2;
+            color: #c81e1e;
+            border: 1px solid #f8b4b4;
+        }
+
+        .image-upload {
+            border: 2px dashed #cbd8cd;
+            border-radius: 14px;
+            padding: 34px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #fbfdfb;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 170px;
+        }
+
+        .image-upload:hover {
+            border-color: #1f6140;
+            background: #f0f7f2;
+        }
+
+        .image-upload-icon-bubble {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #eaf5ee;
+            color: #1f6140;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .image-upload p {
+            color: #2e4135;
+            font-size: 13.5px;
+            font-weight: 700;
+            margin: 0 0 4px;
+        }
+
+        .image-upload span {
+            font-size: 12px;
+            color: #7b8f83;
+        }
+
+        .form-buttons {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 14px;
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid #edf2ed;
+        }
+
+        .cancel-button,
+        .submit-button {
+            padding: 12px 26px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.18s ease;
+            font-family: inherit;
+        }
+
+        .cancel-button {
+            background: #f1f4f1;
+            color: #3b4d42;
+            border: 1px solid #d4ded6;
+        }
+
+        .cancel-button:hover {
+            background: #e4ebe4;
+            color: #1f2e24;
+        }
+
+        .submit-button {
+            background: #1f6140;
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 4px 14px rgba(31, 97, 64, 0.22);
+        }
+
+        .submit-button:hover:not(:disabled) {
+            background: #174c32;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(31, 97, 64, 0.28);
+        }
+
+        .submit-button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .food-form-card {
+                padding: 24px 20px;
+                border-radius: 16px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 16px;
+                margin-bottom: 16px;
+            }
+
+            .form-buttons {
+                flex-direction: column-reverse;
+                gap: 10px;
+            }
+
+            .cancel-button,
+            .submit-button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar">
+    <div class="logo-section">
+        <div class="logo-icon">
+            <img src="../dabba-cartel-brand-logo.png" alt="DabbaCartel Logo">
+        </div>
+        <div>
+            <h2>DabbaCartel</h2>
+            <p>No food waste, Just Goodness</p>
+        </div>
+    </div>
+    <nav class="sidebar-menu">
+        <a href="../Dashboard/dashboard.html" class="menu-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="listfood.html" class="menu-item active" aria-current="page">
+            <i class="fa-solid fa-circle-plus"></i>
+            <span>List food</span>
+        </a>
+        <a href="../foodlistings/food-listings.html" class="menu-item">
+            <i class="fa-solid fa-bowl-food"></i>
+            <span>Food Listings</span>
+        </a>
+        <a href="../mylisting/my-listings.html" class="menu-item">
+            <i class="fa-solid fa-cube"></i>
+            <span>My Listings</span>
+        </a>
+        <a href="../mybooking/mybookings.html" class="menu-item">
+            <i class="fa-solid fa-box-open"></i>
+            <span>My Bookings</span>
+        </a>
+        <a href="../messages/messages.html" class="menu-item">
+            <i class="fa-regular fa-comment"></i>
+            <span>Messages</span>
+        </a>
+        <a href="../profile/profile.html" class="menu-item">
+            <i class="fa-regular fa-user"></i>
+            <span>Profile</span>
+        </a>
+        <a href="#logout" class="menu-item logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+    </nav>
+</aside>
+
+<!-- ================= MAIN CONTENT ================= -->
+<main class="main-content">
+
+    <header class="topbar">
+        <div class="welcome-section">
+            <button class="menu-button" type="button" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div>
+                <h1>List Food</h1>
+                <p>Share your extra food and help someone in need.</p>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <div class="notification">
+                <i class="fa-regular fa-bell"></i>
+            </div>
+            <div class="profile-image">
+                <i class="fa-solid fa-user"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="list-food-page">
+
+        <!-- Form Card -->
+        <div class="food-form-card">
+
+            <div class="form-section-header">
+                <div class="form-header-icon">
+                    <i class="fa-solid fa-bowl-food"></i>
+                </div>
+                <div>
+                    <h2>Food Details</h2>
+                    <p>Enter the specifics of the surplus meals or food items you are donating.</p>
+                </div>
+            </div>
+
+            <form action="#list-food" method="POST" enctype="multipart/form-data">
+
+                <!-- Row 1: Food Name & Category -->
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="food_name">
+                            <i class="fa-solid fa-utensils"></i> Food Name <span class="required">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="food_name"
+                            name="food_name"
+                            placeholder="Example: Vegetable Dum Biryani"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">
+                            <i class="fa-solid fa-layer-group"></i> Food Category <span class="required">*</span>
+                        </label>
+                        <select id="category" name="category" required>
+                            <option value="">Select category</option>
+                            <option value="Rice">Rice</option>
+                            <option value="Roti">Roti / Chapati</option>
+                            <option value="Vegetables">Vegetables</option>
+                            <option value="Dal">Dal / Curry</option>
+                            <option value="Snacks">Snacks</option>
+                            <option value="Sweets">Sweets</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- Row 2: Quantity & Expiry -->
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="quantity">
+                            <i class="fa-solid fa-scale-balanced"></i> Quantity / Packets <span class="required">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="quantity"
+                            name="quantity"
+                            placeholder="Example: 20 meals / 5 kg"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expiry">
+                            <i class="fa-regular fa-clock"></i> Best Before / Expiry Time <span class="required">*</span>
+                        </label>
+                        <input
+                            type="datetime-local"
+                            id="expiry"
+                            name="expiry"
+                            required>
+                    </div>
+
+                </div>
+
+                <!-- Location Row -->
+                <div class="form-row">
+
+                    <div class="form-group full-width">
+                        <div class="address-label-row">
+                            <label for="address">
+                                <i class="fa-solid fa-location-dot"></i> Pickup Address <span class="required">*</span>
+                            </label>
+                            <button type="button" id="detectLocationBtn" class="detect-location-btn">
+                                <i class="fa-solid fa-location-crosshairs"></i> Use Current Location
+                            </button>
+                        </div>
+
+                        <input
+                            type="text"
+                            id="address"
+                            name="address"
+                            placeholder="Enter pickup address or use location detection..."
+                            required>
+
+                        <input type="hidden" id="latitude" name="latitude">
+                        <input type="hidden" id="longitude" name="longitude">
+
+                        <div id="locationStatus" class="location-status-pill" style="display:none;"></div>
+                    </div>
+
+                </div>
+
+                <!-- Description -->
+                <div class="form-row">
+
+                    <div class="form-group full-width">
+                        <label for="description">
+                            <i class="fa-solid fa-align-left"></i> Food Description & Notes <span class="optional">(Optional)</span>
+                        </label>
+                        <textarea
+                            id="description"
+                            name="description"
+                            placeholder="Tell us about the ingredients, freshness, packaging, or special pickup instructions..."></textarea>
+                    </div>
+
+                </div>
+
+                <!-- Image Upload -->
+                <div class="form-row">
+
+                    <div class="form-group full-width">
+                        <label for="food_image">
+                            <i class="fa-solid fa-image"></i> Food Image <span class="optional">(Optional)</span>
+                        </label>
+
+                        <label class="image-upload" for="food_image">
+                            <div class="image-upload-icon-bubble">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                            </div>
+                            <p>Click or drag &amp; drop to upload food image</p>
+                            <span>Supports JPG, JPEG, PNG, or WEBP (Max 10MB)</span>
+                        </label>
+
+                        <input
+                            type="file"
+                            id="food_image"
+                            name="food_image"
+                            accept="image/*"
+                            hidden>
+                    </div>
+
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="form-buttons">
+                    <a href="../Dashboard/dashboard.html" class="cancel-button">
+                        Cancel
+                    </a>
+                    <button type="submit" class="submit-button">
+                        <i class="fa-solid fa-circle-plus"></i> List Food
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</main>
+
+<script src="../store.js"></script>
+<script src="listfood.js"></script>
+<script src="../shared-layout.js"></script>
+</body>
+</html>

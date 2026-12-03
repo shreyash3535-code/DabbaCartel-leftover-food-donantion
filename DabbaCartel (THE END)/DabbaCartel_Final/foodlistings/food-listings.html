@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Listings - DabbaCartel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../shared-layout.css">
+    <link rel="stylesheet" href="../pinterest-theme.css">
+    <style>
+        .food-listings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 20px;
+        }
+        .food-listing-card,
+        .empty-food {
+            background: #ffffff;
+            border: 1px solid #e3e8e2;
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(16, 28, 20, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .food-listing-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(16, 28, 20, 0.06);
+            border-color: #cbd4ca;
+        }
+        .food-listing-card h2 { margin: 12px 0 6px; font-size: 18px; font-weight: 800; color: #111a15; }
+        .food-listing-card p { margin: 6px 0; color: #5e6f65; font-size: 13.5px; }
+        .food-listing-card .food-image,
+        .food-placeholder {
+            width: 100%;
+            height: 190px;
+            border-radius: 14px;
+            object-fit: cover;
+            background: #f4f6f3;
+        }
+        .food-placeholder { display: grid; place-items: center; color: #1f6140; background: #eaf5ee; font-size: 38px; }
+        .food-status { color: #1f6140 !important; font-weight: 700; }
+        .empty-food { grid-column: 1 / -1; padding: 56px 24px; text-align: center; color: #5e6f65; }
+        .empty-food i { color: #1f6140; font-size: 36px; margin-bottom: 12px; }
+        .food-actions { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+        .book-btn { border: none; background: #1f6140; color: #fff; padding: 10px 20px; border-radius: 11px; cursor: pointer; font-weight: 700; font-size: 13.5px; box-shadow: 0 2px 8px rgba(31, 97, 64, 0.2); transition: all 0.18s ease; }
+        .book-btn:hover:not(.own) { background: #174c32; transform: translateY(-1px); }
+        .book-btn.own { background: #92a299; cursor: default; box-shadow: none; }
+        .message-link { color: #1f6140; font-weight: 700; font-size: 13px; text-decoration: none; padding: 8px 14px; border: 1px solid #c8e4d2; border-radius: 10px; background: #eaf5ee; transition: all 0.18s ease; }
+        .message-link:hover { background: #d7edd0; }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo-icon"><img src="../dabba-cartel-brand-logo.png" alt="DabbaCartel Logo"></div>
+            <div><h2>DabbaCartel</h2><p>No food waste, Just Goodness</p></div>
+        </div>
+        <nav class="sidebar-menu">
+            <a href="../Dashboard/dashboard.html" class="menu-item"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+            <a href="../listfood/listfood.html" class="menu-item"><i class="fa-solid fa-circle-plus"></i><span>List food</span></a>
+            <a href="food-listings.html" class="menu-item active" aria-current="page"><i class="fa-solid fa-bowl-food"></i><span>Food Listings</span></a>
+            <a href="../mylisting/my-listings.html" class="menu-item"><i class="fa-solid fa-cube"></i><span>My Listings</span></a>
+            <a href="../mybooking/mybookings.html" class="menu-item"><i class="fa-solid fa-box-open"></i><span>My Bookings</span></a>
+            <a href="../messages/messages.html" class="menu-item"><i class="fa-regular fa-comment"></i><span>Messages</span></a>
+            <a href="../profile/profile.html" class="menu-item"><i class="fa-regular fa-user"></i><span>Profile</span></a>
+            <a href="#logout" class="menu-item logout"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="welcome-section">
+                <button class="menu-button" type="button" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+                <div><h1>Food Listings</h1><p>Find food shared by other DabbaCartel users.</p></div>
+            </div>
+            <div class="topbar-right">
+                <div class="notification"><i class="fa-regular fa-bell"></i></div>
+                <div class="profile-image"><i class="fa-solid fa-user"></i></div>
+            </div>
+        </header>
+        <section class="food-listings-grid" id="foodListings" aria-live="polite"></section>
+    </main>
+
+    <script src="../store.js"></script>
+    <script src="../shared-layout.js"></script>
+    <script src="food-listings.js"></script>
+</body>
+</html>

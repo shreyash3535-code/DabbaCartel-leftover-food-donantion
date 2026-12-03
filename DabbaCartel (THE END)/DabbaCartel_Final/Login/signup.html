@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign Up</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <img class="login-logo" src="../dabba-cartel-brand-logo.png" alt="DabbaCartel Logo">
+
+    <h2>Sign Up</h2>
+    <p class="auth-subtitle">Join the community network to share and rescue food.</p>
+
+    <form id="signupForm" action="#signup" method="POST">
+        <div class="role-selection-group">
+            <label class="role-group-title">Select Your Role</label>
+            <div class="role-options">
+                <label class="role-card active" data-role="Donor">
+                    <input type="radio" name="role" value="Donor" checked required>
+                    <div class="role-card-content">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                        <span class="role-name">Donor</span>
+                        <span class="role-desc">Donate Food</span>
+                    </div>
+                </label>
+                <label class="role-card" data-role="Volunteer">
+                    <input type="radio" name="role" value="Volunteer" required>
+                    <div class="role-card-content">
+                        <i class="fa-solid fa-person-walking-luggage"></i>
+                        <span class="role-name">Volunteer</span>
+                        <span class="role-desc">Deliver Meals</span>
+                    </div>
+                </label>
+                <label class="role-card" data-role="NGO">
+                    <input type="radio" name="role" value="NGO" required>
+                    <div class="role-card-content">
+                        <i class="fa-solid fa-building-ngo"></i>
+                        <span class="role-name">NGO</span>
+                        <span class="role-desc">Feed Community</span>
+                    </div>
+                </label>
+            </div>
+        </div>
+
+        <div class="form-field">
+            <label class="field-label">Username / Name</label>
+            <div class="input-box">
+                <i class="fa-regular fa-user"></i>
+                <input type="text" name="username" placeholder="Your name or organization" required>
+            </div>
+        </div>
+
+        <div class="form-field">
+            <label class="field-label">Phone Number</label>
+            <div class="input-box">
+                <i class="fa-solid fa-phone"></i>
+                <input type="text" name="phone" placeholder="e.g. 9876543210" required>
+            </div>
+        </div>
+
+        <div class="form-field">
+            <label class="field-label">Email Address</label>
+            <div class="input-box">
+                <i class="fa-regular fa-envelope"></i>
+                <input type="email" name="email" placeholder="name@example.com" required>
+            </div>
+        </div>
+
+        <div class="form-field">
+            <label class="field-label">Password</label>
+            <div class="input-box">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" name="password" placeholder="Create a secure password" required>
+            </div>
+        </div>
+
+        <button type="submit">Sign Up</button>
+
+        <p>
+            Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+
+    </form>
+
+</div>
+
+</body>
+    <script src="../store.js"></script>
+    <script src="script.js"></script>
+</html>

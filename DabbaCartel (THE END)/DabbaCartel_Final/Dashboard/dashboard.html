@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DabbaCartel Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="../shared-layout.css">
+    <link rel="stylesheet" href="../pinterest-theme.css">
+</head>
+
+<body>
+
+
+    <aside class="sidebar">
+    <div class="logo-section">
+        <div class="logo-icon">
+            <img src="../dabba-cartel-brand-logo.png" alt="DabbaCartel Logo">
+        </div>
+        <div>
+            <h2>DabbaCartel</h2>
+            <p>No food waste, Just Goodness</p>
+        </div>
+    </div>
+    <nav class="sidebar-menu">
+        <a href="../Dashboard/dashboard.html" class="menu-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="../listfood/listfood.html" class="menu-item">
+            <i class="fa-solid fa-circle-plus"></i>
+            <span>List food</span>
+        </a>
+        <a href="../foodlistings/food-listings.html" class="menu-item">
+            <i class="fa-solid fa-bowl-food"></i>
+            <span>Food Listings</span>
+        </a>
+        <a href="../mylisting/my-listings.html" class="menu-item">
+            <i class="fa-solid fa-cube"></i>
+            <span>My Listings</span>
+        </a>
+        <a href="../mybooking/mybookings.html" class="menu-item">
+            <i class="fa-solid fa-box-open"></i>
+            <span>My Bookings</span>
+        </a>
+        <a href="../messages/messages.html" class="menu-item">
+            <i class="fa-regular fa-comment"></i>
+            <span>Messages</span>
+        </a>
+        <a href="../profile/profile.html" class="menu-item">
+            <i class="fa-regular fa-user"></i>
+            <span>Profile</span>
+        </a>
+        <a href="#logout" class="menu-item logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+    </nav>
+</aside>
+
+
+
+ <main class="main-content">
+
+
+<header class="topbar">
+    <div class="welcome-section">
+        <button class="menu-button" type="button" aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div>
+            <h1>Welcome back ! 👋</h1>
+            <p>Together, let's reduce waste and feed more people.</p>
+        </div>
+    </div>
+    <div class="topbar-right">
+        <div class="notification">
+            <i class="fa-regular fa-bell"></i>
+        </div>
+        <div class="profile-image">
+            <i class="fa-solid fa-user"></i>
+        </div>
+    </div>
+</header>
+
+        <!-- Role Personalized Hero Banner -->
+        <div id="roleHeroBanner"></div>
+
+        <section class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="fa-solid fa-bowl-food"></i></div>
+                <div class="stat-info"><h2>00</h2><p>Food Listing This<br>Month</p></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                <div class="stat-info"><h2>00</h2><p>Successful Donation<br>This Month</p></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon blue"><i class="fa-solid fa-people-group"></i></div>
+                <div class="stat-info"><h2>00</h2><p>Meals Served<br>This Month</p></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon light-green"><i class="fa-solid fa-leaf"></i></div>
+                <div class="stat-info"><h2>00</h2><p>People Helped<br>This Month</p></div>
+            </div>
+        </section>
+
+        <section class="dashboard-grid">
+
+            <div class="dashboard-card recent-listings">
+
+                <div class="card-header">
+
+                    <h2>Recent Food Listings</h2>
+
+                    <a href="../foodlistings/food-listings.html">View All</a>
+
+                </div>
+
+
+                <a href="../listfood/listfood.html" class="empty-listing" aria-label="List new food">
+
+                    <div class="plus-circle">
+                        <i class="fa-solid fa-plus"></i>
+                    </div>
+
+                    <h3>List New Food</h3>
+                    <p>Turn extra food into a meal someone can use.</p>
+
+                </a>
+
+            </div>
+
+
+            <div class="dashboard-card nearby-requests">
+
+                <div class="card-header">
+
+                    <h2>Nearby Requests</h2>
+
+                    <a href="../foodlistings/food-listings.html">View Requests</a>
+
+                </div>
+
+
+                <div class="map-container">
+                    <div id="map" aria-label="Nearby food map"></div>
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-card recent-activity">
+
+                <div class="card-header">
+
+                    <h2>Recent Activity</h2>
+
+                    <a href="../mybooking/mybookings.html">View All</a>
+
+                </div>
+
+
+                <div class="activity-empty">
+
+                    <i class="fa-regular fa-clock"></i>
+
+                    <p>No recent activity</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-card quick-actions">
+
+                <div class="card-header">
+
+                    <h2>Quick Actions</h2>
+
+                </div>
+
+                <div class="actions-grid">
+
+                    <a href="../listfood/listfood.html" class="action">
+                        <div class="action-icon green">
+                            <i class="fa-solid fa-circle-plus"></i>
+                        </div>
+                        <div class="action-text">
+                            <h4>List Food</h4>
+                            <span>Donate surplus meals</span>
+                        </div>
+                    </a>
+
+                    <a href="../foodlistings/food-listings.html" class="action">
+                        <div class="action-icon amber">
+                            <i class="fa-solid fa-bowl-food"></i>
+                        </div>
+                        <div class="action-text">
+                            <h4>Browse Food</h4>
+                            <span>Claim available meals</span>
+                        </div>
+                    </a>
+
+                    <a href="../mybooking/mybookings.html" class="action">
+                        <div class="action-icon blue">
+                            <i class="fa-solid fa-box-open"></i>
+                        </div>
+                        <div class="action-text">
+                            <h4>My Bookings</h4>
+                            <span>Track active deliveries</span>
+                        </div>
+                    </a>
+
+                    <a href="../messages/messages.html" class="action">
+                        <div class="action-icon warm">
+                            <i class="fa-regular fa-comment-dots"></i>
+                        </div>
+                        <div class="action-text">
+                            <h4>Messages</h4>
+                            <span>Connect with members</span>
+                        </div>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="bottom-banner">
+
+            <div>
+
+                <h2>
+                    Be a hero. Share food. Spread smiles.
+                </h2>
+
+                <p>
+                    Your small action can bring a big change.
+                </p>
+
+            </div>
+
+
+            <a href="../listfood/listfood.html" class="list-food-button">
+
+                List Food Now
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </section>
+
+
+    </main>
+
+    <script src="../store.js"></script>
+    <script src="../shared-layout.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

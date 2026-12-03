@@ -1,0 +1,216 @@
+/* Shared shell based on Dashboard/dashboard.css */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f7f9fa;
+    color: #202124;
+}
+
+.sidebar {
+    width: 270px;
+    background: linear-gradient(black, #1a1a1a);
+    padding: 25px 18px;
+    transition: transform 0.28s ease, width 0.28s ease;
+}
+
+.logo-section {
+    gap: 8px;
+    padding: 5px 10px 35px;
+    margin-bottom: 0;
+}
+
+.logo-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.logo-section h2 {
+    font-size: 22px;
+    color: white;
+}
+
+.logo-section p {
+    font-size: 12px;
+    color: #aeb7bd;
+}
+
+.sidebar-menu {
+    gap: 8px;
+    padding: 0;
+}
+
+.menu-item,
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-height: 46px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    color: #d8dde0;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+.menu-item i,
+.sidebar-menu a i {
+    width: 22px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.menu-item:hover,
+.sidebar-menu a:hover {
+    background: #536d1f;
+    color: white;
+}
+
+.menu-item.active,
+.sidebar-menu a.active {
+    background: #536d1f;
+    color: white;
+}
+
+.menu-item.logout,
+.sidebar-menu a.logout {
+    margin-top: 15px;
+}
+
+.main-content {
+    margin-left: 270px;
+    padding: 25px 30px;
+    min-height: 100vh;
+    transition: margin-left 0.28s ease, padding 0.28s ease;
+}
+
+.topbar,
+.top-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 65px;
+    margin-bottom: 30px;
+}
+
+.welcome-section {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.menu-button,
+.menu-btn {
+    border: none;
+    background: transparent;
+    color: #333;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.welcome-section h1,
+.page-heading h1 {
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.welcome-section p,
+.page-heading p {
+    color: #777;
+    font-size: 14px;
+}
+
+.topbar-right,
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.notification {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+.profile-image,
+.profile-circle {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ddd;
+    border: 0;
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+body.sidebar-collapsed .sidebar {
+    transform: translateX(-300px);
+}
+
+body.sidebar-collapsed .main-content {
+    margin-left: 0;
+}
+
+@media (max-width: 1100px) {
+    .sidebar {
+        width: 220px;
+    }
+
+    .main-content {
+        margin-left: 220px;
+    }
+}
+
+@media (max-width: 750px) {
+    .sidebar {
+        width: 70px;
+        padding: 20px 10px;
+    }
+
+    .logo-section div:not(.logo-icon),
+    .menu-item span,
+    .sidebar-menu a span {
+        display: none;
+    }
+
+    .logo-section {
+        justify-content: center;
+        padding: 0 0 30px;
+    }
+
+    .menu-item,
+    .sidebar-menu a {
+        justify-content: center;
+        padding: 13px 8px;
+    }
+
+    .main-content {
+        margin-left: 70px;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 500px) {
+    .main-content {
+        padding: 15px;
+    }
+
+    .welcome-section h1,
+    .page-heading h1 {
+        font-size: 16px;
+    }
+
+    .welcome-section p,
+    .page-heading p {
+        font-size: 11px;
+    }
+}

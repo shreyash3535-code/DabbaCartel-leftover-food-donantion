@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - DabbaCartel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../shared-layout.css">
+    <link rel="stylesheet" href="../pinterest-theme.css">
+    <link rel="stylesheet" href="mybookings.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo-icon"><img src="../dabba-cartel-brand-logo.png" alt="DabbaCartel Logo"></div>
+            <div><h2>DabbaCartel</h2><p>No food waste, Just Goodness</p></div>
+        </div>
+        <nav class="sidebar-menu">
+            <a href="../Dashboard/dashboard.html" class="menu-item"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+            <a href="../listfood/listfood.html" class="menu-item"><i class="fa-solid fa-circle-plus"></i><span>List food</span></a>
+            <a href="../foodlistings/food-listings.html" class="menu-item"><i class="fa-solid fa-bowl-food"></i><span>Food Listings</span></a>
+            <a href="../mylisting/my-listings.html" class="menu-item"><i class="fa-solid fa-cube"></i><span>My Listings</span></a>
+            <a href="mybookings.html" class="menu-item active" aria-current="page"><i class="fa-solid fa-box-open"></i><span>My Bookings</span></a>
+            <a href="../messages/messages.html" class="menu-item"><i class="fa-regular fa-comment"></i><span>Messages</span></a>
+            <a href="../profile/profile.html" class="menu-item"><i class="fa-regular fa-user"></i><span>Profile</span></a>
+            <a href="#logout" class="menu-item logout"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="welcome-section">
+                <button class="menu-button" type="button" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+                <div><h1>My Bookings</h1><p>Manage all your Food Bookings</p></div>
+            </div>
+            <div class="topbar-right">
+                <div class="notification"><i class="fa-regular fa-bell"></i></div>
+                <div class="profile-image"><i class="fa-solid fa-user"></i></div>
+            </div>
+        </header>
+
+        <!-- ================= TABS ================= -->
+        <div class="listing-tabs">
+            <button class="tab active" data-tab="active">Active <span>(0)</span></button>
+            <button class="tab" data-tab="completed">Completed <span>(0)</span></button>
+            <button class="tab" data-tab="cancelled">Cancelled <span>(0)</span></button>
+        </div>
+
+        <section class="food-listings-grid" id="bookingContainer" aria-live="polite"></section>
+    </main>
+
+    <script src="../store.js"></script>
+    <script src="../shared-layout.js"></script>
+    <script src="mybookings.js"></script>
+</body>
+</html>

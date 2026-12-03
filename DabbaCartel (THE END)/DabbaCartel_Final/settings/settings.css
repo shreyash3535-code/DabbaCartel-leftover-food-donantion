@@ -1,0 +1,672 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: white;
+
+    color: #171717;
+
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+
+    position: fixed;
+
+    left: 0;
+    top: 0;
+
+    width: 285px;
+
+    height: 100vh;
+
+    background: #292d00;
+
+    color: white;
+
+    padding: 25px 15px;
+
+    z-index: 1000;
+}
+
+
+/* =========================================
+   LOGO
+========================================= */
+
+.logo-section {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding-left: 5px;
+
+    margin-bottom: 28px;
+}
+
+
+.logo-icon {
+
+    width: 64px;
+
+    height: 96px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+.logo-icon img {
+
+    width: 64px;
+
+    height: 96px;
+
+    object-fit: contain;
+}
+
+
+.logo-section h2 {
+
+    font-size: 27px;
+
+    white-space: nowrap;
+
+    margin-bottom: 3px;
+}
+
+
+.logo-section p {
+
+    font-size: 14px;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   SIDEBAR MENU
+========================================= */
+
+.sidebar-menu {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+
+.menu-item {
+
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 0 15px;
+
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 10px;
+
+    font-size: 17px;
+
+    transition: 0.2s;
+}
+
+
+.menu-item i {
+
+    width: 23px;
+
+    text-align: center;
+
+    font-size: 21px;
+}
+
+
+.menu-item:hover {
+
+    background: rgba(255,255,255,0.1);
+}
+
+
+.menu-item.active {
+
+    background: #929c05;
+}
+
+
+.logout {
+
+    margin-top: 5px;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-content {
+
+    margin-left: 285px;
+
+    min-height: 100vh;
+
+    padding: 18px 15px;
+}
+
+
+/* =========================================
+   TOP BAR
+========================================= */
+
+.topbar {
+
+    height: 68px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 20px;
+}
+
+
+.welcome-section {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+}
+
+
+.menu-button {
+
+    border: none;
+
+    background: transparent;
+
+    font-size: 25px;
+
+    cursor: pointer;
+}
+
+
+.welcome-section h1 {
+
+    font-size: 18px;
+
+    margin-bottom: 3px;
+}
+
+
+.welcome-section p {
+
+    font-size: 12px;
+
+    color: #444;
+}
+
+
+.topbar-right {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+}
+
+
+.notification {
+
+    font-size: 23px;
+}
+
+
+.profile-image {
+
+    width: 39px;
+
+    height: 39px;
+
+    border-radius: 50%;
+
+    background: #333;
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+/* =========================================
+   SETTINGS CARD
+========================================= */
+
+.settings-card {
+
+    width: 74%;
+
+    min-height: 680px;
+
+    margin: 5px 0 0 0;
+
+    border: 2px solid #d6d6d6;
+
+    border-radius: 20px;
+
+    padding: 45px 18px 35px;
+
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+
+/* =========================================
+   SECTION TITLE
+========================================= */
+
+.section-title {
+
+    font-size: 17px;
+
+    font-weight: 500;
+
+    margin-left: 20px;
+
+    margin-bottom: 20px;
+}
+
+
+.notification-title {
+
+    margin-top: 35px;
+}
+
+
+.privacy-title {
+
+    margin-top: 55px;
+}
+
+
+/* =========================================
+   SETTINGS BOX
+========================================= */
+
+.settings-box {
+
+    width: 96%;
+
+    margin: 0 auto;
+
+    border: 2px solid #d7d7d7;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   SETTING ROW
+========================================= */
+
+.setting-row {
+
+    min-height: 55px;
+
+    padding: 0 30px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    color: #171717;
+
+    text-decoration: none;
+
+    font-size: 18px;
+}
+
+
+.setting-row:hover {
+
+    background: #fafafa;
+}
+
+
+.setting-left {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+}
+
+
+.setting-left i {
+
+    width: 20px;
+
+    font-size: 20px;
+}
+
+
+.arrow {
+
+    font-size: 17px;
+}
+
+
+/* =========================================
+   NOTIFICATIONS
+========================================= */
+
+.notification-box {
+
+    padding: 5px 25px;
+}
+
+
+.notification-row {
+
+    min-height: 55px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 15px;
+}
+
+
+.notification-row > div {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 70px;
+}
+
+
+.notification-row strong {
+
+    width: 120px;
+
+    font-size: 17px;
+
+    font-weight: 500;
+}
+
+
+.notification-row p {
+
+    font-size: 16px;
+
+    color: #444;
+}
+
+
+/* =========================================
+   TOGGLE SWITCH
+========================================= */
+
+.switch {
+
+    position: relative;
+
+    display: inline-block;
+
+    width: 70px;
+
+    height: 30px;
+}
+
+
+.switch input {
+
+    opacity: 0;
+
+    width: 0;
+
+    height: 0;
+}
+
+
+.slider {
+
+    position: absolute;
+
+    cursor: pointer;
+
+    inset: 0;
+
+    background: #d0d0d0;
+
+    border-radius: 30px;
+
+    transition: 0.3s;
+}
+
+
+.slider:before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 28px;
+
+    height: 28px;
+
+    left: 1px;
+
+    top: 1px;
+
+    background: white;
+
+    border-radius: 50%;
+
+    transition: 0.3s;
+
+    box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+}
+
+
+.switch input:checked + .slider {
+
+    background: #929c05;
+}
+
+
+.switch input:checked + .slider:before {
+
+    transform: translateX(40px);
+}
+
+
+/* =========================================
+   PRIVACY
+========================================= */
+
+.privacy-box {
+
+    padding: 15px 30px;
+}
+
+
+.privacy-box a {
+
+    display: block;
+
+    color: #171717;
+
+    text-decoration: none;
+
+    font-size: 17px;
+
+    font-weight: 500;
+
+    padding: 9px 0;
+}
+
+
+.privacy-box a:hover {
+
+    color: #929c05;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+
+        width: 230px;
+    }
+
+
+    .main-content {
+
+        margin-left: 230px;
+    }
+
+
+    .settings-card {
+
+        width: 95%;
+    }
+
+
+    .notification-row > div {
+
+        gap: 20px;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .sidebar {
+
+        transform: translateX(-100%);
+
+        transition: 0.3s;
+    }
+
+
+    .sidebar.show {
+
+        transform: translateX(0);
+    }
+
+
+    .main-content {
+
+        margin-left: 0;
+
+        padding: 10px;
+    }
+
+
+    .settings-card {
+
+        width: 100%;
+
+        min-height: auto;
+
+        padding: 30px 10px;
+    }
+
+
+    .notification-row > div {
+
+        gap: 10px;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+
+    .notification-row {
+
+        padding: 10px 5px;
+    }
+
+}
+.save-settings {
+
+    display: block;
+
+    margin: 20px auto 0;
+
+    background: #929c05;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 8px;
+
+    padding: 10px 20px;
+
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+
+.save-settings:hover {
+
+    background: #7d8504;
+}
